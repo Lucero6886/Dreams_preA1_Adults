@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreams & Ambitions - Pre-B1</title>
+    <style>
+        /* --- MODERN & CLEAN COLOR PALETTE --- */
+        :root {
+            --primary: #1E3A8A;     /* Deep Blue */
+            --primary-light: #3B82F6; /* Bright Blue */
+            --secondary: #10B981;   /* Emerald Green */
+            --accent: #F59E0B;      /* Amber/Gold */
+            --bg: #F3F4F6;          /* Light Gray */
+            --surface: #FFFFFF;     /* White */
+            --text-main: #1F2937;   /* Dark Gray */
+            --text-light: #4B5563;  /* Medium Gray */
+            --success: #059669;     /* Dark Green */
+            --danger: #DC2626;      /* Red */
+            --border: #E5E7EB;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #DBEAFE;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background: var(--surface);
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid transparent;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        .nav-btn.active {
+            background: var(--primary-light);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        /* --- MAIN CONTAINER --- */
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            display: none;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: slideUp 0.4s ease-out;
+            margin-bottom: 40px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2.section-title {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-bottom: 3px solid var(--primary-light);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .instruction {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* --- VOCABULARY --- */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .vocab-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary-light);
+        }
+
+        .vocab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .vocab-word {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .vocab-type {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .vocab-def {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .vocab-ex {
+            font-size: 1rem;
+            color: var(--text-light);
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+            font-style: italic;
+        }
+
+        .btn-icon {
+            background: #DBEAFE;
+            color: var(--primary-light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        /* --- SENTENCE PATTERNS --- */
+        .pattern-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pattern-card {
+            background: #F0FDF4;
+            border-left: 5px solid var(--secondary);
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pattern-text h3 {
+            color: var(--success);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .pattern-text p {
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+
+        /* --- STORYTELLING --- */
+        .story-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-main);
+        }
+
+        .story-content p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary-light);
+            cursor: pointer;
+            border-bottom: 1px dashed var(--primary-light);
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-main:hover {
+            background: #1E40AF;
+        }
+
+        /* --- ROLE PLAY --- */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .bubble.personA {
+            background: var(--bg);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .bubble.personB {
+            background: #EFF6FF;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            border: 1px solid #BFDBFE;
+            color: #1E3A8A;
+        }
+
+        .swap-word {
+            display: inline-block;
+            background: var(--primary-light);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        
+        .swap-word:active { transform: scale(0.95); }
+
+        /* --- DISCUSSION --- */
+        .discussion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .discuss-card {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .discuss-card h3 {
+            color: #B45309;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .discuss-card p {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* --- QUIZ --- */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .quiz-question {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .quiz-question h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-opt {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .quiz-opt:hover {
+            border-color: var(--primary-light);
+            background: #EFF6FF;
+        }
+
+        .quiz-opt.correct {
+            background: #D1FAE5;
+            border-color: var(--secondary);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .quiz-opt.wrong {
+            background: #FEE2E2;
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .quiz-result {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 20px;
+            min-height: 35px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .nav-btn { font-size: 1rem; padding: 8px 12px; }
+            .bubble { max-width: 95%; }
+            h2.section-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dreams & Ambitions 🌟</h1>
+        <p>Explore your goals, passions, and future career plans in English.</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('vocab', this)">Vocabulary</button>
+        <button class="nav-btn" onclick="switchTab('patterns', this)">Patterns</button>
+        <button class="nav-btn" onclick="switchTab('story', this)">Story</button>
+        <button class="nav-btn" onclick="switchTab('roleplay', this)">Role-play</button>
+        <button class="nav-btn" onclick="switchTab('discuss', this)">Discussion</button>
+        <button class="nav-btn" onclick="switchTab('quiz', this)">Quiz</button>
+    </nav>
+
+    <main>
+        <!-- 1. VOCABULARY -->
+        <section id="vocab" class="section active">
+            <h2 class="section-title">Essential Vocabulary</h2>
+            <p class="instruction">Learn these important words to talk about your future. Click the speaker icon to listen.</p>
+            
+            <div class="vocab-grid">
+                <!-- Word 1 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Goal</span> <span class="vocab-type">(noun)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Goal')">🔊</button>
+                    </div>
+                    <div class="vocab-def">Something you want to do or achieve in the future.</div>
+                    <div class="vocab-ex">My main goal is to graduate from university next year.</div>
+                </div>
+                <!-- Word 2 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Achieve</span> <span class="vocab-type">(verb)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Achieve')">🔊</button>
+                    </div>
+                    <div class="vocab-def">To successfully finish or reach a goal by working hard.</div>
+                    <div class="vocab-ex">If you study hard, you will achieve high scores.</div>
+                </div>
+                <!-- Word 3 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Career</span> <span class="vocab-type">(noun)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Career')">🔊</button>
+                    </div>
+                    <div class="vocab-def">A job or profession that you do for a long period of your life.</div>
+                    <div class="vocab-ex">She wants to build a successful career in marketing.</div>
+                </div>
+                <!-- Word 4 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Passion</span> <span class="vocab-type">(noun)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Passion')">🔊</button>
+                    </div>
+                    <div class="vocab-def">A very strong interest or love for something.</div>
+                    <div class="vocab-ex">Photography is his biggest passion in life.</div>
+                </div>
+                <!-- Word 5 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Challenge</span> <span class="vocab-type">(noun)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Challenge')">🔊</button>
+                    </div>
+                    <div class="vocab-def">Something difficult that tests your ability, but is interesting.</div>
+                    <div class="vocab-ex">Learning a new language is a fun challenge.</div>
+                </div>
+                <!-- Word 6 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Opportunity</span> <span class="vocab-type">(noun)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Opportunity')">🔊</button>
+                    </div>
+                    <div class="vocab-def">A good chance to do something positive.</div>
+                    <div class="vocab-ex">Moving to a new city is a great opportunity.</div>
+                </div>
+                <!-- Word 7 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Inspire</span> <span class="vocab-type">(verb)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Inspire')">🔊</button>
+                    </div>
+                    <div class="vocab-def">To give someone the desire or confidence to do something.</div>
+                    <div class="vocab-ex">My older brother inspires me to be a better person.</div>
+                </div>
+                <!-- Word 8 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Improve</span> <span class="vocab-type">(verb)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Improve')">🔊</button>
+                    </div>
+                    <div class="vocab-def">To make something better than before.</div>
+                    <div class="vocab-ex">I practice English every day to improve my speaking.</div>
+                </div>
+                <!-- Word 9 -->
+                <div class="vocab-card">
+                    <div class="vocab-header">
+                        <div>
+                            <span class="vocab-word">Successful</span> <span class="vocab-type">(adjective)</span>
+                        </div>
+                        <button class="btn-icon" onclick="speak('Successful')">🔊</button>
+                    </div>
+                    <div class="vocab-def">Having achieved the results wanted or hoped for.</div>
+                    <div class="vocab-ex">The new business was very successful in its first year.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SENTENCE PATTERNS -->
+        <section id="patterns" class="section">
+            <h2 class="section-title">Useful Sentence Patterns</h2>
+            <p class="instruction">Use these structures to talk about your future plans and feelings.</p>
+            
+            <div class="pattern-list">
+                <div class="pattern-card">
+                    <div class="pattern-text">
+                        <h3>1. "I have always wanted to [verb]..."</h3>
+                        <p><em>Example:</em> I have always wanted to <strong>start my own business</strong>.</p>
+                    </div>
+                    <button class="btn-icon" onclick="speak('I have always wanted to start my own business.')">🔊</button>
+                </div>
+
+                <div class="pattern-card">
+                    <div class="pattern-text">
+                        <h3>2. "My main goal is to [verb]..."</h3>
+                        <p><em>Example:</em> My main goal is to <strong>travel the world</strong>.</p>
+                    </div>
+                    <button class="btn-icon" onclick="speak('My main goal is to travel the world.')">🔊</button>
+                </div>
+
+                <div class="pattern-card">
+                    <div class="pattern-text">
+                        <h3>3. "I am passionate about [noun / verb+ing]..."</h3>
+                        <p><em>Example:</em> I am passionate about <strong>helping others</strong>.</p>
+                    </div>
+                    <button class="btn-icon" onclick="speak('I am passionate about helping others.')">🔊</button>
+                </div>
+
+                <div class="pattern-card">
+                    <div class="pattern-text">
+                        <h3>4. "I think it is important to [verb] because..."</h3>
+                        <p><em>Example:</em> I think it is important to <strong>study hard</strong> because <strong>it opens new doors</strong>.</p>
+                    </div>
+                    <button class="btn-icon" onclick="speak('I think it is important to study hard because it opens new doors.')">🔊</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. STORYTELLING -->
+        <section id="story" class="section">
+            <h2 class="section-title">Reading: Maria's Dream</h2>
+            <p class="instruction">Read the short story below. Pay attention to the highlighted words.</p>
+
+            <div class="story-content">
+                <p>Maria is 22 years old. Her biggest <span class="highlight" onclick="speak('goal')">goal</span> is to open her own bakery. She is very <span class="highlight" onclick="speak('passionate')">passionate</span> about making cakes and bread.</p>
+                
+                <p>However, starting a new business is a big <span class="highlight" onclick="speak('challenge')">challenge</span>. She needs to save money and learn how to manage a shop. To do this, Maria works at a local cafe during the day. At night, she takes business classes online.</p>
+                
+                <p>It is hard work, but she wants to <span class="highlight" onclick="speak('achieve')">achieve</span> her dream. She believes that every difficult moment is a new <span class="highlight" onclick="speak('opportunity')">opportunity</span> to <span class="highlight" onclick="speak('improve')">improve</span> her skills. Her family and friends always <span class="highlight" onclick="speak('inspire')">inspire</span> her to keep going.</p>
+            </div>
+            
+            <button class="btn-main" onclick="speakStory()">🔊 Read Aloud</button>
+        </section>
+
+        <!-- 4. ROLE-PLAY -->
+        <section id="roleplay" class="section">
+            <h2 class="section-title">Speaking Role-play</h2>
+            <p class="instruction">Practice this networking conversation. <strong>Click the blue words</strong> to change your answers!</p>
+            
+            <div class="chat-container">
+                <div class="bubble personA">
+                    <strong>Alex:</strong> Hi, I'm Alex. What are you studying right now?
+                </div>
+                
+                <div class="bubble personB">
+                    <strong>You:</strong> Hi Alex. I'm studying <span class="swap-word" id="rp-study" onclick="swapWord('rp-study', ['Business', 'Information Technology', 'Graphic Design', 'Education'])">Business</span>. I want to build a good career.
+                </div>
+                
+                <div class="bubble personA">
+                    <strong>Alex:</strong> That's great! What is your biggest goal for the future?
+                </div>
+
+                <div class="bubble personB">
+                    <strong>You:</strong> I have always wanted to <span class="swap-word" id="rp-goal" onclick="swapWord('rp-goal', ['start my own company', 'travel around the world', 'help people in my city', 'become a manager'])">start my own company</span>.
+                </div>
+
+                <div class="bubble personA">
+                    <strong>Alex:</strong> Wow, that sounds challenging but very exciting.
+                </div>
+
+                <div class="bubble personB">
+                    <strong>You:</strong> Yes, it is. But I am very passionate about it. I think it is important to <span class="swap-word" id="rp-important" onclick="swapWord('rp-important', ['follow your dreams', 'work hard every day', 'take new opportunities'])">follow your dreams</span>.
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DISCUSSION -->
+        <section id="discuss" class="section">
+            <h2 class="section-title">Discussion & Opinions</h2>
+            <p class="instruction">Read the questions below. Think about your opinion, then discuss your answers with a partner or practice speaking aloud.</p>
+
+            <div class="discussion-grid">
+                <div class="discuss-card">
+                    <h3>Question 1</h3>
+                    <p>"What is your biggest dream or ambition right now?"</p>
+                </div>
+                <div class="discuss-card">
+                    <h3>Question 2</h3>
+                    <p>"Do you think passion or money is more important in a career? Why?"</p>
+                </div>
+                <div class="discuss-card">
+                    <h3>Question 3</h3>
+                    <p>"Who inspires you the most in your life? How do they inspire you?"</p>
+                </div>
+                <div class="discuss-card">
+                    <h3>Question 4</h3>
+                    <p>"What is the biggest challenge you are facing to achieve your goals?"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. QUIZ GAME -->
+        <section id="quiz" class="section">
+            <h2 class="section-title">Interactive Quiz</h2>
+            <p class="instruction">Test your understanding of the vocabulary and the story.</p>
+
+            <div class="quiz-container" id="quiz-box">
+                <!-- Q1 -->
+                <div class="quiz-question">
+                    <h3>1. In the story, what does Maria want to do?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-opt" onclick="checkAnswer(this, false, 'q1')">A) Travel the world</button>
+                        <button class="quiz-opt" onclick="checkAnswer(this, true, 'q1')">B) Open her own bakery</button>
+                        <button class="quiz-opt" onclick="checkAnswer(this, false, 'q1')">C) Buy a new house</button>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question">
+                    <h3>2. Which word means "a very strong interest or love for something"?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-opt" onclick="checkAnswer(this, false, 'q2')">A) Challenge</button>
+                        <button class="quiz-opt" onclick="checkAnswer(this, false, 'q2')">B) Career</button>
+                        <button class="quiz-opt" onclick="checkAnswer(this, true, 'q2')">C) Passion</button>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="quiz-question">
+                    <h3>3. Complete the sentence: "I have always ________ to learn a new language."</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-opt" onclick="checkAnswer(this, false, 'q3')">A) want</button>
+                        <button class="quiz-opt" onclick="checkAnswer(this, true, 'q3')">B) wanted</button>
+                        <button class="quiz-opt" onclick="checkAnswer(this, false, 'q3')">C) wanting</button>
+                    </div>
+                </div>
+                
+                <!-- Q4 -->
+                <div class="quiz-question">
+                    <h3>4. What does Maria do at night to achieve her goal?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-opt" onclick="checkAnswer(this, true, 'q4')">A) She takes business classes online</button>
+                        <button class="quiz-opt" onclick="checkAnswer(this, false, 'q4')">B) She bakes cakes at the cafe</button>
+                        <button class="quiz-opt" onclick="checkAnswer(this, false, 'q4')">C) She sleeps to get rest</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="quiz-feedback" class="quiz-result"></div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- TEXT TO SPEECH ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US'; 
+                utterance.rate = 0.9; // Suitable for Pre-B1 (slightly slowed down)
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function speakStory() {
+            const storyText = "Maria is 22 years old. Her biggest goal is to open her own bakery. She is very passionate about making cakes and bread. However, starting a new business is a big challenge. She needs to save money and learn how to manage a shop. To do this, Maria works at a local cafe during the day. At night, she takes business classes online. It is hard work, but she wants to achieve her dream. She believes that every difficult moment is a new opportunity to improve her skills. Her family and friends always inspire her to keep going.";
+            speak(storyText);
+        }
+
+        // --- TAB NAVIGATION ---
+        function switchTab(tabId, btn) {
+            window.speechSynthesis.cancel(); // Stop audio on tab switch
+            
+            // Hide all sections and remove active class from all buttons
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            // Show selected section and activate button
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- ROLE PLAY WORD SWAPPER ---
+        function swapWord(elementId, optionsArray) {
+            const el = document.getElementById(elementId);
+            let currentWord = el.innerText;
+            
+            // Find current index
+            let currentIndex = optionsArray.indexOf(currentWord);
+            
+            // Get next index (loop back to 0 if at the end)
+            let nextIndex = (currentIndex + 1) % optionsArray.length;
+            
+            // Update text
+            let newWord = optionsArray[nextIndex];
+            el.innerText = newWord;
+            
+            // Optional: Speak the new word/phrase
+            speak(newWord);
+        }
+
+        // --- QUIZ LOGIC ---
+        let score = 0;
+        let answeredQuestions = { q1: false, q2: false, q3: false, q4: false };
+
+        function checkAnswer(btn, isCorrect, qId) {
+            // Prevent changing answer if already answered
+            if (answeredQuestions[qId]) return;
+            
+            const siblings = btn.parentElement.children;
+            const feedbackEl = document.getElementById('quiz-feedback');
+            
+            // Mark question as answered
+            answeredQuestions[qId] = true;
+
+            // Remove previous styling (just in case)
+            for (let s of siblings) {
+                s.style.pointerEvents = 'none'; // Disable clicking other options
+            }
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                score++;
+                speak("Correct!");
+            } else {
+                btn.classList.add('wrong');
+                speak("Incorrect.");
+                // Highlight the correct answer
+                for (let s of siblings) {
+                    if (s.getAttribute('onclick').includes('true')) {
+                        s.classList.add('correct');
+                    }
+                }
+            }
+
+            // Check if all questions are answered
+            if (Object.values(answeredQuestions).every(v => v === true)) {
+                feedbackEl.style.color = (score >= 3) ? "var(--success)" : "var(--accent)";
+                feedbackEl.innerText = `You scored ${score} out of 4!`;
+                if (score === 4) {
+                    setTimeout(() => speak("Perfect score! Well done."), 1500);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
